@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esteiras Manaus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e confiante, de mãe para mãe, sem exagero
+   IDEA: a sala de casa às 6h, a esteira pronta enquanto o bebê dorme
+   PICTURE: cena desenhada: esteira aberta, janela com sol nascendo, carrinho de bebê ao lado
+   COLOUR and TYPE: vinho-amora dominante, rosado claro de apoio, laranja da esteira como acento; Inter
+   LAYOUT: herói em faixa cheia, passos e planos em carrossel no celular, formulário em uma coluna */
+:root{color-scheme:dark;
+--bg:light-dark(#1d1f2e,#1d1f2e);--ink:light-dark(#f4f5fa,#f4f5fa);--soft:light-dark(#b3b8cc,#b3b8cc);
+--berry:#23263a;--berry2:light-dark(#3556f2,#3556f2);--card:light-dark(#272b40,#272b40);--line:light-dark(#363b55,#363b55);
+--accent:#d4f36b;--accentInk:#1d1f2e;--mark:light-dark(#d4f36b,#d4f36b)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,18px)}
+.logo{font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--berry);box-shadow:inset 0 0 0 1px #3d4466;display:grid;place-items:center}
+.links{display:flex;gap:22px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--accent);color:var(--accentInk)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{background:#3556f2;color:#f2f2ee}
+.hero h1{color:#f2f2ee}.hero p.lead,.hero .facts{color:#dfe5ff!important}.hero .btn.ghost{color:#f2f2ee!important}
+.hero .facts span::before{background:#d4f36b!important}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:820px;padding-block:clamp(24px,5vw,56px)}
+.hero .row,.hero .facts{justify-content:center}.hero .wrap>div{width:100%}.hero h1{font-size:clamp(36px,6vw,64px)}.hero p.lead{margin-left:auto;margin-right:auto}
+.hero p.lead{font-size:18px;color:var(--soft);margin:18px auto 28px;max-width:34em}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:14px;color:var(--soft)}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1c1c1e;margin-right:8px}
+.scene{width:100%;aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:#e3e7f7}
+.scene svg{display:block;width:100%;height:100%}
+.sec-head{max-width:640px;margin-bottom:32px}
+.sec-head p{color:var(--soft);margin-top:12px;font-size:17px}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.plans .track{grid-template-columns:repeat(4,minmax(0,1fr))}
+#t-est{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tag.ok{background:#d4f36b;color:#1d1f2e}
+.mom .item{border:0;background:#1d1f2e}.mom h2{color:#fff}.mom p{color:#dfe5ff!important}.mom .item p{color:#b3b8cc!important}.mom .item h3{color:#d4f36b}.tag.wait{background:#3556f2;color:#fff}
+.plan.hl .tag{background:#d4f36b;color:#1d1f2e}
+.mname{font-size:14px!important;margin-top:-6px}
+.model ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft);display:grid;gap:6px}.model li::before{content:"✓";color:var(--mark);font-weight:800;margin-right:8px}.model .btn{margin-top:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#3556f2;color:#fff;font-weight:800}
+:root[data-theme=dark] .step b{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .step b{color:#fff}}
+.card p{color:var(--soft);font-size:15px}
+.price{font-size:34px;font-weight:800;white-space:nowrap;line-height:1}
+.price small{font-size:15px;font-weight:600;color:var(--soft)}
+.plan ul{margin:6px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft);display:grid;gap:6px}
+.plan li::before{content:"✓";color:var(--mark);font-weight:800;margin-right:8px}
+.plan.hl{background:#3556f2;color:#fff;border:0}
+.plan.hl p,.plan.hl ul,.plan.hl .price small{color:#dfe5ff}.plan.hl li::before{color:#d4f36b}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--accent);color:var(--accentInk);border-radius:999px;padding:3px 12px}
+.plan .btn{margin-top:auto}
+.arrows{display:none;gap:10px;margin-top:14px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.mom{background:var(--berry2)}
+.mom .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.mom .list{display:grid;gap:14px}
+.mom .item{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.mom .item h3{margin-bottom:6px}
+.mom .item p{color:var(--soft);font-size:15px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.spec div{border-top:3px solid var(--accent);padding-top:12px}
+.spec strong{display:block;font-size:22px}
+.spec span{color:var(--soft);font-size:14px}
+form{max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px)}
+.bar{height:6px;border-radius:6px;background:var(--line);margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:20%;transition:width .3s}
+.q{display:none}.q.on{display:block}
+.q h3{margin-bottom:6px}.q p{color:var(--soft);font-size:15px;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 16px Inter,sans-serif;text-align:left;cursor:pointer}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input,select{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px}
+.nav-q{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.stepno{font-size:13px;color:var(--soft);margin:-12px 0 14px;font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--accent)}
+.contract{max-height:300px;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:var(--soft);background:var(--bg)}
+.contract h4{margin:0 0 10px;font-size:15px;color:var(--ink)}.contract p{margin:0 0 10px}.contract b{color:var(--ink)}
+.sig{font-style:italic;font-size:18px}
+.summary{display:grid;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.summary div{display:flex;justify-content:space-between;gap:12px;font-size:15px}.summary span{color:var(--soft)}.summary b{text-align:right}
+.summary .tot{border-top:1px solid var(--line);padding-top:10px;font-size:18px}
+.done{text-align:center;display:grid;gap:12px;justify-items:center;padding:8px 0}
+.ok-ic{width:64px;height:64px;border-radius:50%;background:#1f8a5b;color:#fff;font-size:32px;display:grid;place-items:center}
+.done p{color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
+.ph{position:relative;display:block;width:calc(100% + 48px);margin:-24px -24px 6px;aspect-ratio:9/7;border:0;padding:0;border-radius:22px 22px 0 0;overflow:hidden;background:#eceef6;cursor:zoom-in}
+.ph.ill{cursor:default}.ph img,.ph svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ph-cap{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(28,28,30,.8);color:#fff;border-radius:999px;padding:4px 10px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(18,18,20,.92);display:grid;place-items:center;padding:16px}
+.lb img{max-width:100%;max-height:86vh;border-radius:14px}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#2a1119;font-size:22px;cursor:pointer}
+.docs{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.err{color:#c2304f;font-size:14px;margin-top:10px;min-height:1em}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--ink);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px}
+footer{background:var(--berry);color:#b9bac2;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer strong{color:#fff}
+@media(max-width:900px){
+ .hero .wrap,.mom .wrap{grid-template-columns:minmax(0,1fr)}
+ .links{display:none}
+ .track,.plans .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;scrollbar-width:none}
+ .track::-webkit-scrollbar{display:none}
+ .track>.card{flex:0 0 78%;scroll-snap-align:start}
+ .arrows{display:flex}
+}
+@media(max-width:600px){.spec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .row .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes belt{to{stroke-dashoffset:-40}}
+.belt{animation:belt 1.6s linear infinite}
+
+/* Tipografia no padrão Calhas Manaus (Inter + Instrument Serif) */
+body{font-family:'Inter',-apple-system,sans-serif;line-height:1.6;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-0.02em}
+.logo{font-size:15px;font-weight:600;letter-spacing:-0.3px}
+.links a{font-size:14px;font-weight:500}
+nav .btn{font-size:13px!important;font-weight:600;padding:10px 20px!important;min-height:0!important}
+.btn{font-family:inherit;font-size:15px;font-weight:600;padding:16px 28px;border-radius:100px;min-height:0}
+.btn.ghost{font-weight:500}
+.hero h1{font-size:84px;font-weight:700;line-height:1;letter-spacing:-0.04em;margin:0 auto 28px;max-width:900px}
+.hero p.lead{font-size:20px;line-height:1.5;font-weight:400;max-width:620px;margin:0 auto 44px}
+.facts{font-size:13px;letter-spacing:.2px}
+h2{font-size:64px;font-weight:700;line-height:1.05;letter-spacing:-0.03em}
+.sec-head{max-width:800px}
+.sec-head p{font-size:19px;line-height:1.55;font-weight:400;max-width:720px}
+h3{letter-spacing:-0.02em}
+.card h3{font-size:22px;font-weight:700}
+.step h3{font-weight:600}
+.model h3,.plan h3{text-transform:uppercase}
+.card p,.model ul,.plan ul,.mom .item p{font-size:14px;line-height:1.55}
+.mname{font-size:11px!important;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.price{font-size:32px;font-weight:700;letter-spacing:-0.04em}
+.price small{font-size:12px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.2px}
+.mom .item h3{font-size:22px;font-weight:600;letter-spacing:-0.02em}
+.note{font-size:13px}
+.stepno{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+.q h3{font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-0.02em}
+.q p{font-size:14px}
+.opt{font-size:14px;font-weight:600;font-family:inherit}
+label{font-size:12px;font-weight:500;letter-spacing:.5px}
+.chk{font-size:14px;letter-spacing:0}
+input,select{font-size:14px;font-family:inherit}
+.contract{font-size:13px}
+summary{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+details p{font-size:14px;line-height:1.65}
+footer{font-size:14px}
+@media(max-width:1024px){.hero h1{font-size:56px}h2{font-size:44px}.links a{font-size:13px}}
+@media(max-width:768px){.hero h1{font-size:38px;line-height:1.05}.hero p.lead{font-size:16px;margin:20px auto 32px}h2{font-size:32px;line-height:1.1}.sec-head p{font-size:15px}.card h3{font-size:20px}.q h3{font-size:22px}summary{font-size:16px}.price{font-size:28px}}
+@media(max-width:480px){.hero h1{font-size:clamp(32px,10.5vw,50px);line-height:1.04;letter-spacing:-0.03em}h2{font-size:26px}.hero p.lead{font-size:14px}input,select{font-size:16px!important}}
+
+/* Hero pôster: palavra gigante atrás, corredora na frente, cópia translúcida por cima */
+.hero h1{font-size:clamp(30px,4.4vw,56px)!important;margin-bottom:8px}
+.poster{position:relative;height:clamp(380px,56vw,620px);margin:0 auto 8px;width:100%;max-width:1100px;overflow:visible}
+.poster .big{position:absolute;left:50%;top:14%;transform:translateX(-50%);white-space:nowrap;font-weight:900;text-transform:uppercase;letter-spacing:-0.06em;line-height:.85;font-size:clamp(96px,21vw,300px);color:#d4f36b;z-index:1;pointer-events:none}
+.poster img{position:absolute;left:50%;bottom:0;transform:translateX(-46%);height:100%;width:auto;z-index:2;filter:drop-shadow(0 30px 40px rgba(10,20,80,.35))}
+.poster .big.over{z-index:3;color:rgba(212,243,107,.22);-webkit-text-stroke:2px rgba(212,243,107,.9);opacity:.9}
+.poster .big.over::after{content:"";}
+.hero p.lead{margin-top:8px!important}
+@media(max-width:600px){.poster{height:clamp(340px,95vw,460px)}.poster .big{top:20%;font-size:20vw}.hero .wrap{padding-top:36px!important}.poster .big.over{-webkit-text-stroke:1.5px rgba(212,243,107,.9)}}
+
+/* Cores secundárias (laranja e roxo) + tipografia mais confortável */
+:root{--orange:#f2793a;--purple:#8f73f6;--lime:#d4f36b;--blue:#3556f2}
+.c-orange{--c:var(--orange)}.c-purple{--c:var(--purple)}.c-lime{--c:var(--lime)}
+.plan.c-orange,.plan.c-purple,.plan.c-lime{border-top:4px solid var(--c)}
+.plan.c-orange .tag,.plan.c-purple .tag{background:var(--c);color:#fff}
+.plan.c-lime .tag{background:var(--lime);color:#1d1f2e}
+.plan.c-orange li::before{color:var(--orange)}.plan.c-purple li::before{color:#b6a3ff}
+.mom .item h3{color:var(--c)!important}.mom .item{border-left:4px solid var(--c)!important}
+#t-como .card:nth-child(1) b{background:var(--orange)}#t-como .card:nth-child(2) b{background:var(--purple)}
+#t-como .card:nth-child(3) b{background:var(--lime);color:#1d1f2e}#t-como .card:nth-child(4) b{background:var(--blue)}
+.tag.wait{background:var(--purple)!important;color:#fff!important}
+details:nth-of-type(3n+1) summary::after{color:var(--orange)}details:nth-of-type(3n+2) summary::after{color:var(--purple)}details:nth-of-type(3n) summary::after{color:var(--lime)}
+.bar i{background:linear-gradient(90deg,var(--orange),var(--purple),var(--lime))}
+.hero .facts span:nth-child(1)::before{background:var(--orange)!important}.hero .facts span:nth-child(2)::before{background:#c9b9ff!important}
+
+body{font-size:16px}
+.hero h1{font-size:clamp(28px,3.6vw,46px)!important;line-height:1.1!important;letter-spacing:-0.03em}
+.hero p.lead{font-size:17px!important;line-height:1.6}
+h2{font-size:clamp(26px,3vw,40px)!important;line-height:1.15;letter-spacing:-0.025em}
+.sec-head p{font-size:16px!important}
+.card h3,.mom .item h3{font-size:17px!important}
+.price{font-size:26px!important}
+.q h3{font-size:21px!important}
+summary{font-size:16px!important}
+.btn{font-size:15px}
+.logo{font-size:15px}
+.poster .big{font-size:clamp(84px,18vw,250px)}
+@media(max-width:600px){.hero h1{font-size:26px!important}h2{font-size:24px!important}.hero p.lead{font-size:15px!important}.poster .big{font-size:19vw}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#inicio"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4f36b" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 18 L18 16.5 Q20 16.4 20 18.3 Q20 20.2 18 20.2 H3.2 Q1.6 20.2 1.6 19.1 Q1.6 18.1 3.2 18 Z" fill="#d4f36b" stroke="none"/><path d="M17.4 16.8 L18.5 9.6" stroke-width="1.5"/><path d="M17.1 11.3 L20.6 8.3" stroke-width="1.6"/><circle cx="12.2" cy="5.6" r="1.9" fill="#d4f36b" stroke="none"/><g stroke-width="2.3"><path d="M11.4 9.3 L10.2 13.2"/><path d="M10.9 9.2 H8.6 L7.4 11.2"/><path d="M11.6 9.4 L13.3 11.4 L15.3 10.7"/><path d="M10.4 13.3 L13.4 14.8 L12 16.6"/><path d="M9.9 13.4 L9.2 15.2 L7 17"/></g></svg></i>Esteiras Manaus</a>
+ <div class="links"><a href="#como">Como funciona</a><a href="#esteiras">Esteiras</a><a href="#planos">Planos</a><a href="#maes">Para mães</a><a href="#duvidas">Dúvidas</a></div>
+ <a class="btn" href="#reservar" style="min-height:42px;padding:0 18px;font-size:15px">Reservar</a>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+ <div>
+  <h1>Sua esteira em casa, <span class="serif">sem complicação.</span></h1>
+  <div class="poster" aria-hidden="true">
+   <div class="big">EM CASA</div>
+   <img src="assets/img1.webp" alt="">
+   <div class="big over">EM CASA</div>
+  </div>
+  <p class="lead">Alugue uma esteira de qualidade em Manaus e treine no seu ritmo, na hora que der. A gente entrega, instala, cuida da manutenção e, se você quiser, ainda tem treinador para te acompanhar.</p>
+  <div class="row"><a class="btn" href="#reservar">Quero a minha</a><a class="btn ghost" href="#esteiras">Ver as esteiras</a></div>
+  <div class="facts"><span>Entrega e instalação grátis</span><span>Manutenção por nossa conta</span><span>A partir de 12x R$ 149</span></div>
+ </div>
+ 
+</div></header>
+
+<section class="band" id="como"><div class="wrap">
+ <div class="sec-head"><h2>Como funciona</h2><p>Tudo pelo celular, do jeito mais simples possível.</p></div>
+ <div class="track" id="t-como">
+  <div class="card step"><b>1</b><h3>Escolha</h3><p>Veja os modelos e escolha o plano que combina com a sua rotina.</p></div>
+  <div class="card step"><b>2</b><h3>Contrate</h3><p>Assine o contrato aqui mesmo e pague em 12x no cartão.</p></div>
+  <div class="card step"><b>3</b><h3>Receba</h3><p>Levamos no dia e turno que você escolher, deixamos tudo montado e mostramos como usar.</p></div>
+  <div class="card step"><b>4</b><h3>Treine</h3><p>Qualquer problema, é só chamar. No fim do contrato, a gente busca.</p></div>
+ </div>
+ <div class="arrows" data-for="t-como"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Próximo" data-d="1">→</button></div>
+</div></section>
+
+<section class="band" id="esteiras" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><h2>Nossas esteiras</h2><p>Modelos Athletic dobráveis e bivolt, revisados e higienizados antes de cada entrega. Gostou de um que está em pré-venda? Garanta o seu: ele chega em até 30 dias, e os 12 meses só começam a contar quando ele estiver na sua casa.</p></div>
+ <div class="track" id="t-est">
+  <div class="card model"><button type="button" class="ph" data-full="410t" aria-label="Ampliar imagem da esteira Essencial"><img alt="Esteira Athletic Performance 410T" src="assets/img2.jpg"><span class="ph-cap">Toque para ampliar</span></button><span class="tag ok">Disponível agora</span><h3>Essencial</h3><p class="mname">Athletic Performance 410T</p><div class="price">12x R$ 179</div><ul><li>Até 120 kg</li><li>Até 13 km/h</li><li>Área de 40 × 115 cm</li><li>6 amortecedores, inclinação manual</li></ul><a class="btn" href="#reservar" data-model="Essencial (410T)">Quero esta</a></div>
+  <div class="card model"><button type="button" class="ph" data-full="210t" aria-label="Ampliar imagem da esteira Compacta"><img alt="Esteira Athletic Performance 210T" src="assets/img3.jpg"><span class="ph-cap">Toque para ampliar</span></button><span class="tag wait">Pré-venda · entrega em até 30 dias</span><h3>Compacta</h3><p class="mname">Athletic Performance 210T</p><div class="price">12x R$ 149</div><ul><li>Até 100 kg</li><li>Motor 2.0 HP</li><li>Até 10 km/h, 6 amortecedores</li><li>Ideal para caminhada</li></ul><a class="btn ghost" href="#reservar" data-model="Compacta (210T)">Garantir a minha</a></div>
+  <div class="card model"><button type="button" class="ph" data-full="610t" aria-label="Ampliar imagem da esteira Plus"><img alt="Esteira Athletic Performance 610T" src="assets/img4.jpg"><span class="ph-cap">Toque para ampliar</span></button><span class="tag wait">Pré-venda · entrega em até 30 dias</span><h3>Plus</h3><p class="mname">Athletic Performance 610T</p><div class="price">12x R$ 249</div><ul><li>Até 130 kg</li><li>Até 16 km/h, 19 programas</li><li>Motor 5.0 HPM</li><li>Para caminhar e correr</li></ul><a class="btn ghost" href="#reservar" data-model="Plus (610T)">Garantir a minha</a></div>
+ </div>
+ <div class="arrows" data-for="t-est"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Próximo" data-d="1">→</button></div>
+ <p class="note">Contrato de 12 meses, em 12x no cartão. Entrega, instalação, manutenção e retirada já estão no preço.</p>
+</div></section>
+
+<section class="band plans" id="planos" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><h2>Escolha seu plano</h2><p>Valores com a Essencial. Com a Compacta, fica R$ 30 mais barato por mês; com a Plus, R$ 70 a mais.</p></div>
+ <div class="track" id="t-planos">
+  <div class="card plan c-lime"><span class="tag">Essencial</span><h3>Só a esteira</h3><div class="price">12x R$ 179</div><p>Para quem já sabe o que quer treinar.</p><ul><li>Entrega, instalação e retirada</li><li>Manutenção inclusa</li><li>Acesso à comunidade</li></ul><a class="btn ghost" href="#reservar" data-pack="Só a esteira">Escolher</a></div>
+  <div class="card plan c-orange"><span class="tag">Mais treino</span><h3>Esteira + Treinador</h3><div class="price">12x R$ 278</div><p>Um profissional com CREF te acompanhando.</p><ul><li>Primeira aula na sua casa</li><li>Plano de treino com metas</li><li>Acompanhamento toda semana</li></ul><a class="btn ghost" href="#reservar" data-pack="Esteira + Treinador">Escolher</a></div>
+  <div class="card plan c-purple"><span class="tag">Mais tempo</span><h3>Esteira + Cuidadora</h3><div class="price">12x R$ 339</div><p>Alguém cuida das crianças enquanto você treina.</p><ul><li>4 sessões de 1 hora por mês</li><li>Na sua casa, com você por perto</li><li>Cuidadoras com referências checadas</li></ul><a class="btn ghost" href="#reservar" data-pack="Esteira + Cuidadora">Escolher</a></div>
+  <div class="card plan hl"><span class="tag">Para mães</span><h3>Completo</h3><div class="price">12x R$ 429</div><p>Treino acompanhado e as crianças bem cuidadas.</p><ul><li>Tudo do plano com treinador</li><li>4 sessões de cuidadora por mês</li><li>Conteúdo especial para mães</li></ul><a class="btn" href="#reservar" data-pack="Completo">Escolher</a></div>
+ </div>
+ <div class="arrows" data-for="t-planos"><button aria-label="Anterior" data-d="-1">←</button><button aria-label="Próximo" data-d="1">→</button></div>
+ <p class="note">Precisa de mais horas de cuidadora? R$ 45 a hora. Gestantes e mães no pós-parto: treine só com liberação médica.</p>
+</div></section>
+
+<section class="band mom" id="maes"><div class="wrap">
+ <div>
+  <h2>Um cuidado especial para as mães</h2>
+  <p style="color:var(--soft);font-size:17px;margin-top:14px">Da gestação até o bebê completar 2 anos, sair de casa para treinar quase nunca dá. Por isso montamos planos que juntam a esteira, um treinador e alguém para cuidar do bebê, para o treino caber na sua rotina.</p>
+ </div>
+ <div class="list">
+  <div class="item c-orange"><h3>Treinador</h3><p>Profissional de educação física com CREF, que orienta e ajusta o treino com você.</p></div>
+  <div class="item c-purple"><h3>Cuidadora</h3><p>Fica com o bebê na sua casa enquanto você treina, com você sempre por perto.</p></div>
+  <div class="item c-lime"><h3>Comunidade</h3><p>Treinos de 10 a 20 minutos, dicas para cada fase e troca com outras mães de Manaus.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="reservar" style="background:var(--berry2)"><div class="wrap">
+ <div class="sec-head"><h2>Garanta a sua esteira</h2><p>Escolha, assine e pague aqui mesmo, em poucos minutos. Depois é só esperar a gente chegar.</p></div>
+ <form id="f" novalidate>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="stepno" id="stepno"></p>
+
+  <div class="q on" data-k="esteira" data-pick><h3>Qual esteira você quer?</h3><p>Compacta e Plus estão em pré-venda, com entrega em até 30 dias.</p><div class="opts">
+   <button type="button" class="opt" data-v="Essencial">Essencial (410T) · 12x R$ 179</button><button type="button" class="opt" data-v="Compacta">Compacta (210T) · 12x R$ 149 · pré-venda</button><button type="button" class="opt" data-v="Plus">Plus (610T) · 12x R$ 249 · pré-venda</button></div></div>
+
+  <div class="q" data-k="pacote" data-pick><h3>Qual plano?</h3><p>O valor já inclui a esteira escolhida.</p><div class="opts" id="pack-opts"></div></div>
+
+  <div class="q" data-k="para" data-pick><h3>Quem vai usar a esteira?</h3><p>Assim a gente consegue te atender melhor.</p><div class="opts">
+   <button type="button" class="opt">Sou gestante</button><button type="button" class="opt">Sou mãe ou pai de criança pequena</button><button type="button" class="opt">Outra pessoa da casa</button><button type="button" class="opt">Eu, quero treinar em casa</button></div></div>
+
+  <div class="q" data-k="dados"><h3>Seus dados</h3><p>Usamos só para o seu contrato.</p>
+   <label for="nome">Nome completo</label><input id="nome" autocomplete="name">
+   <div class="g2"><div><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00"></div>
+   <div><label for="zap">WhatsApp</label><input id="zap" inputmode="tel" placeholder="(92) 90000-0000"></div></div>
+   <label for="email">E-mail</label><input id="email" type="email" autocomplete="email">
+  </div>
+
+  <div class="q" data-k="endereco"><h3>Endereço de entrega</h3><p>Capricha nos detalhes para a entrega dar certo de primeira.</p>
+   <div class="g2"><div><label for="cep">CEP</label><input id="cep" inputmode="numeric" placeholder="69000-000"></div>
+   <div><label for="bairro">Bairro</label><select id="bairro"></select></div></div>
+   <p class="note" id="bairro-msg" hidden>Ainda não chegamos nesse bairro. <a id="bairro-zap" href="#" target="_blank" rel="noopener">Entre na lista de espera</a> que a gente avisa quando chegar.</p>
+   <label for="rua">Rua</label><input id="rua" autocomplete="address-line1">
+   <div class="g2"><div><label for="num">Número</label><input id="num"></div>
+   <div><label for="comp">Complemento</label><input id="comp" placeholder="Bloco, apto, casa"></div></div>
+   <label for="ref">Ponto de referência</label><input id="ref">
+   <label for="mora">Tipo de moradia</label><select id="mora"><option>Casa térrea</option><option>Casa com escada</option><option>Apartamento com elevador</option><option>Apartamento sem elevador</option><option>Condomínio de casas</option></select>
+   <label class="chk"><input type="checkbox" id="espaco"> Tenho um espaço de cerca de 2 × 1 m com tomada perto</label>
+   <label class="chk"><input type="checkbox" id="portaria"> Preciso avisar a portaria ou liberar a entrada</label>
+  </div>
+
+  <div class="q" data-k="docs"><h3>Documentos para o cadastro</h3><p>Para a segurança de todo mundo, toda locação passa por uma análise rápida de cadastro.</p>
+   <ul class="docs"><li><b>Documento com foto</b> (RG ou CNH), frente e verso</li><li><b>Selfie segurando o documento</b></li><li><b>Comprovante de residência</b> recente do endereço de entrega, no seu nome ou de alguém da família</li><li><b>Cartão de crédito no seu nome</b>, com o mesmo CPF do contrato</li></ul>
+   <p class="note">Você manda as fotos pelo WhatsApp depois do pagamento. Se o cadastro não for aprovado, devolvemos todo o valor.</p>
+   <label class="chk"><input type="checkbox" id="temdocs"> Estou com esses documentos em mãos</label>
+  </div>
+
+  <div class="q" data-k="entrega"><h3>Quando podemos entregar?</h3><p id="entrega-p"></p>
+   <div id="entrega-data"><div class="g2"><div><label for="dia">Data</label><input id="dia" type="date"></div>
+   <div><label for="turno">Turno</label><select id="turno"><option>Manhã (8h–12h)</option><option>Tarde (13h–17h)</option></select></div></div></div>
+   <label for="quem">Quem vai receber?</label><input id="quem" placeholder="Pode ser você">
+   <label for="obs">Algo que a gente deve saber?</label><input id="obs" placeholder="Ex.: bebê dorme às 14h, cachorro em casa">
+  </div>
+
+  <div class="q" data-k="contrato"><h3>Leia e assine o contrato</h3><p>Aqui está o resumo do contrato. A versão completa vai para o seu e-mail.</p>
+   <div class="contract" id="contract" tabindex="0"></div>
+   <label class="chk"><input type="checkbox" id="aceite"> Li e concordo com o contrato de locação</label>
+   <label for="assina">Assinatura: digite seu nome completo</label><input id="assina" class="sig">
+   <p class="note" id="assina-info"></p>
+  </div>
+
+  <div class="q" data-k="pagamento"><h3>Pagamento</h3><p>Cartão de crédito, valor do ano em 12x.</p>
+   <div class="summary" id="summary"></div>
+   <a class="btn" id="pay" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:16px">Pagar com cartão</a>
+   <p class="note">O pagamento abre numa página segura. Quando terminar, volte aqui e toque em “Já paguei”.</p>
+  </div>
+
+  <div class="q" data-k="fim"><div class="done"><div class="ok-ic">✓</div><h3>Contrato assinado, tudo certo!</h3><p id="fim-p"></p>
+   <a class="btn" id="fim-zap" href="#" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a></div></div>
+
+  <p class="err" id="err" aria-live="polite"></p>
+  <div class="nav-q" id="navq"><button type="button" class="btn ghost" id="back" style="visibility:hidden">Voltar</button><button type="button" class="btn" id="next">Continuar</button></div>
+ </form>
+ <p class="note">Ficou com alguma dúvida ou quer entrar na lista de espera? <a id="espera" href="#" target="_blank" rel="noopener">Chama a gente no WhatsApp</a> — (92) 99125-1655.</p>
+</div></section>
+
+<section class="band" id="duvidas"><div class="wrap" style="max-width:760px">
+ <h2 style="margin-bottom:12px">Perguntas frequentes</h2>
+ <details><summary>Quais bairros vocês atendem?</summary><p id="faq-bairros"></p></details>
+ <details><summary>Por que vocês pedem documentos?</summary><p>A esteira fica um ano com você, então conferimos CPF, documento com foto, uma selfie com o documento e o comprovante de residência. Na entrega, olhamos o documento original. Se o cadastro não for aprovado, devolvemos todo o valor.</p></details>
+ <details><summary>E se a esteira der problema?</summary><p>A manutenção é por nossa conta: respondemos no mesmo dia e vamos até você. Só danos por mau uso ficam com quem alugou, como está no contrato.</p></details>
+ <details><summary>Por que o contrato é anual?</summary><p>É o que deixa a mensalidade mais em conta e inclui entrega, instalação e retirada. Se precisar encerrar antes, as condições estão no contrato.</p></details>
+ <details><summary>É seguro ter esteira com criança em casa?</summary><p>Sim, com alguns cuidados. Na entrega mostramos como usar a chave de segurança e como dobrar e travar a esteira quando ninguém estiver usando.</p></details>
+ <details><summary>Como funciona a pré-venda?</summary><p>Você assina e paga hoje, e a esteira chega em até 30 dias. Os 12 meses só contam a partir da entrega. Se a gente não cumprir o prazo, devolve todo o valor.</p></details>
+ <details><summary>Posso entrar na lista de espera?</summary><p>Pode, e não custa nada. Avisamos pelo WhatsApp, na ordem de chegada, quando tiver esteira disponível.</p></details>
+ <details><summary>Dá para contratar horas extras de cuidadora?</summary><p>Dá sim: R$ 45 a hora, além das sessões que já vêm no plano.</p></details>
+ <details><summary>Como eu pago?</summary><p>No cartão de crédito, em 12x.</p></details>
+</div></section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Foto ampliada"><img id="lb-img" alt=""><button type="button" id="lb-x" aria-label="Fechar">×</button></div>
+<footer class="band" style="padding-block:32px"><div class="wrap">
+ <div><strong>Esteiras Manaus</strong><br>Treine em casa, no seu ritmo.</div>
+ <div>@esteirasmanaus<br>Manaus, AM</div>
+</div></footer>
+
+<script>
+{
+const WHATS='5592991251655';
+// Links de pagamento do gateway (Mercado Pago, Asaas…), um por combinação "Esteira|Plano". Vazio = pede o link pelo WhatsApp.
+const PAY_LINKS={};
+const MODELS={Essencial:{nome:'Essencial (Athletic 410T)',base:179,pre:false},Compacta:{nome:'Compacta (Athletic 210T)',base:149,pre:true},Plus:{nome:'Plus (Athletic 610T)',base:249,pre:true}};
+const PACKS=[['Só a esteira',0],['Esteira + Treinador',99],['Esteira + Cuidadora',160],['Completo',250]];
+const brl=v=>'R$ '+v.toLocaleString('pt-BR');
+const $=id=>document.getElementById(id);
+const zap=t=>'https://wa.me/'+WHATS+'?text='+encodeURIComponent(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.querySelectorAll('.arrows').forEach(a=>{
+ const t=document.getElementById(a.dataset.for);
+ a.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=t.firstElementChild.getBoundingClientRect().width+14;t.scrollBy({left:w*Number(b.dataset.d),behavior:'smooth'})});
+ t.tabIndex=0;t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:(e.key==='ArrowRight'?1:-1)*t.clientWidth*.8,behavior:'smooth'})}});
+});
+
+const qs=[...document.querySelectorAll('.q')],ans={};let i=0;
+const bar=$('bar'),next=$('next'),back=$('back'),err=$('err');
+const v=id=>$(id).value.trim();
+const total=()=>{const m=MODELS[ans.esteira];const p=PACKS.find(x=>x[0]===ans.pacote);return m&&p?m.base+p[1]:0};
+const comCuidadora=()=>/Cuidadora|Completo/.test(ans.pacote||'');
+const renderPacks=()=>{const m=MODELS[ans.esteira]||MODELS.Essencial;$('pack-opts').innerHTML=PACKS.map(([n,a])=>`<button type="button" class="opt${ans.pacote===n?' sel':''}" data-v="${n}">${n} · 12x ${brl(m.base+a)}</button>`).join('')};
+const iso=d=>d.toISOString().slice(0,10);
+const fmt=s=>s?s.split('-').reverse().join('/'):'';
+
+const contrato=()=>{const m=MODELS[ans.esteira],t=total(),c=comCuidadora();
+ const peso=ans.esteira==='Compacta'?'100 kg':ans.esteira==='Plus'?'130 kg':'120 kg';
+ return `<h4>Contrato de locação de esteira ergométrica — resumo</h4>
+<p><b>Locatária:</b> ${esc(v('nome'))}, CPF ${esc(v('cpf'))}.<br><b>Locadora:</b> Esteiras Manaus.</p>
+<p><b>1. Objeto.</b> Locação da esteira ${m.nome}${ans.pacote!=='Só a esteira'?', com o serviço “'+esc(ans.pacote)+'”':''}, para uso residencial no endereço informado.</p>
+<p><b>2. Prazo.</b> 12 meses, contados a partir do dia da entrega${m.pre?'. Entrega em até 30 dias após a assinatura; se o prazo não for cumprido, a locatária recebe todo o valor pago de volta':''}.</p>
+<p><b>3. Valor.</b> ${brl(t*12)} no total, em 12 parcelas de ${brl(t)} no cartão de crédito. Entrega, montagem e retirada incluídas.</p>
+<p><b>4. Manutenção.</b> O desgaste normal é por conta da locadora, com visita em até 48 horas após o aviso. Se a esteira ficar parada por defeito que não foi causado pela locatária, os dias parados são somados ao fim do contrato.</p>
+<p><b>5. Cuidados e danos.</b> A locatária usa a esteira conforme as orientações: peso máximo de ${peso}, tomada adequada com filtro de linha ou protetor, chave de segurança retirada e esteira dobrada quando não estiver em uso, sem mudar de endereço sem avisar e sem conserto por terceiros. Danos por mau uso, queda, líquidos ou pico de energia sem proteção são pagos pela locatária, com orçamento prévio. Em perda total ou roubo, a locatária paga o valor de referência da esteira, descontado o desgaste.</p>
+<p><b>6. Cadastro.</b> A locação só é confirmada após a aprovação do cadastro: consulta do CPF, documento com foto, selfie com o documento, comprovante de residência do endereço de entrega e cartão de crédito no nome da locatária. Se o cadastro não for aprovado, todo o valor pago é devolvido. Na entrega, a locatária apresenta o documento original e assina o termo de vistoria, com fotos da esteira e o número de série. A esteira não pode sair do endereço informado.</p>
+<p><b>7. Saúde.</b> A locatária declara ter liberação médica para atividade física, especialmente na gestação e no pós-parto.</p>
+${c?'<p><b>8. Cuidadora.</b> 4 sessões de 1 hora por mês, agendadas com antecedência, sempre com a mãe em casa. A cuidadora não dá comida nem remédio sem autorização e não sai de casa com a criança. Sessões não usadas no mês não acumulam.</p>':''}
+<p><b>${c?9:8}. Encerramento.</b> Cancelamento antes de 12 meses: multa de 20% sobre as parcelas restantes e retirada da esteira. No fim do contrato, a esteira é retirada após vistoria, comparada com as fotos da entrega.</p>`};
+
+const resumo=intro=>{const m=MODELS[ans.esteira];return `Olá! ${intro}
+Nome: ${v('nome')} · CPF: ${v('cpf')}
+WhatsApp: ${v('zap')} · E-mail: ${v('email')}
+Esteira: ${m.nome} · Plano: ${ans.pacote} · 12x ${brl(total())}
+Quem vai usar: ${ans.para}
+Endereço: ${v('rua')}, ${v('num')} ${v('comp')} — ${v('bairro')}, CEP ${v('cep')}
+Referência: ${v('ref')||'—'} · ${$('mora').value}${$('portaria').checked?' · avisar portaria':''}
+Entrega: ${m.pre?'pré-venda, em até 30 dias':fmt(v('dia'))+', '+$('turno').value} · Recebe: ${v('quem')}
+Obs.: ${v('obs')||'—'}
+Contrato aceito e assinado por "${v('assina')}" em ${ans.assinadoEm||'—'}`};
+
+const prepare=k=>{
+ const m=MODELS[ans.esteira];
+ if(k==='pacote')renderPacks();
+ if(k==='entrega'){$('entrega-data').hidden=m.pre;
+  $('entrega-p').textContent=m.pre?'Essa esteira está em pré-venda e chega em até 30 dias. Assim que ela estiver aqui, combinamos o dia e o turno com você pelo WhatsApp.':'Escolha o melhor dia (a partir de 2 dias) e o turno. A gente confirma com você na véspera.';
+  const d=new Date();d.setDate(d.getDate()+2);$('dia').min=iso(d);d.setDate(d.getDate()+28);$('dia').max=iso(d);
+  if(!$('quem').value)$('quem').value=v('nome').split(' ')[0]||''}
+ if(k==='contrato')$('contract').innerHTML=contrato();
+ if(k==='pagamento'){const t=total();
+  $('summary').innerHTML=`<div><span>Esteira</span><b>${m.nome}</b></div><div><span>Plano</span><b>${esc(ans.pacote)}</b></div><div><span>Entrega</span><b>${m.pre?'Em até 30 dias':esc(fmt(v('dia'))+' · '+$('turno').value)}</b></div><div class="tot"><span>Total</span><b>12x ${brl(t)}</b></div>`;
+  const link=PAY_LINKS[ans.esteira+'|'+ans.pacote];
+  $('pay').href=link||zap(resumo('Assinei o contrato e quero o link de pagamento.'));
+  $('pay').textContent=link?'Pagar 12x '+brl(t)+' no cartão':'Receber o link de pagamento no WhatsApp'}
+ if(k==='fim'){$('fim-p').textContent=m.pre?'Agora é só mandar as fotos dos documentos pelo WhatsApp. Com o pagamento confirmado e o cadastro aprovado, sua esteira chega em até 30 dias, no dia que combinarmos com você.':`Agora é só mandar as fotos dos documentos pelo WhatsApp. Com o pagamento confirmado e o cadastro aprovado, estaremos na sua casa em ${fmt(v('dia'))}, ${$('turno').value.toLowerCase()}. A gente confirma na véspera.`;
+  $('fim-zap').href=zap(resumo('Paguei e assinei o contrato. Vou enviar agora as fotos do documento, a selfie com o documento e o comprovante de residência.'))}
+};
+
+const check=k=>{
+ const need=(ids,msg)=>{for(const id of ids)if(!v(id))return msg;return ''};
+ if(document.querySelector(`.q[data-k="${k}"]`).hasAttribute('data-pick'))return ans[k]?'':'Escolha uma opção para continuar.';
+ if(k==='dados'){const e=need(['nome','cpf','zap','email'],'Preencha todos os campos.');if(e)return e;
+  if(v('nome').split(/\s+/).length<2)return 'Coloque nome e sobrenome.';
+  if(v('cpf').replace(/\D/g,'').length!==11)return 'Confira o CPF (11 números).';
+  if(!/^\S+@\S+\.\S+$/.test(v('email')))return 'Confira o e-mail.';return ''}
+ if(k==='endereco'){if($('bairro').value==='Outro bairro')return 'Ainda não atendemos esse bairro. Use o link acima para entrar na lista de espera.';const e=need(['cep','bairro','rua','num'],'Preencha CEP, bairro, rua e número.');if(e)return e;
+  if(!$('espaco').checked)return 'Confirme que há espaço e tomada para a esteira.';return ''}
+ if(k==='docs')return $('temdocs').checked?'':'Confirme que está com os documentos em mãos.';
+ if(k==='entrega'){if(!MODELS[ans.esteira].pre){if(!v('dia'))return 'Escolha a data da entrega.';
+   if(v('dia')<$('dia').min||v('dia')>$('dia').max)return 'Escolha uma data entre '+fmt($('dia').min)+' e '+fmt($('dia').max)+'.'}
+  return need(['quem'],'Diga quem vai receber.')}
+ if(k==='contrato'){if(!$('aceite').checked)return 'Marque que leu e concorda com o contrato.';
+  const norm=s=>s.toLowerCase().replace(/\s+/g,' ');if(norm(v('assina'))!==norm(v('nome')))return 'A assinatura precisa ser igual ao nome completo informado.';
+  ans.assinadoEm=new Date().toLocaleString('pt-BR');return ''}
+ return '';
+};
+
+const show=()=>{const k=qs[i].dataset.k;prepare(k);qs.forEach((q,n)=>q.classList.toggle('on',n===i));
+ const last=qs.length-1;bar.style.width=((i+1)/qs.length*100)+'%';$('stepno').textContent=i<last?`Passo ${i+1} de ${last}`:'';
+ back.style.visibility=i&&i<last?'visible':'hidden';$('navq').hidden=i===last;
+ next.textContent=k==='pagamento'?'Já paguei':k==='contrato'?'Assinar contrato':'Continuar';err.textContent=''};
+
+qs.forEach(q=>q.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;q.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===o));ans[q.dataset.k]=o.dataset.v||o.textContent}));
+const pick=(k,val)=>{ans[k]=val;const q=qs.find(x=>x.dataset.k===k);q.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',(x.dataset.v||x.textContent)===val))};
+document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>pick('esteira',b.dataset.model.split(' ')[0])));
+document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>{ans.pacote=b.dataset.pack}));
+back.addEventListener('click',()=>{if(i>0){i--;show()}});
+next.addEventListener('click',()=>{const e=check(qs[i].dataset.k);if(e){err.textContent=e;return}i++;show()});
+const BAIRROS=['Adrianópolis','Aleixo','Chapada','Dom Pedro','Flores','Nossa Senhora das Graças (Vieiralves)','Parque 10 de Novembro','Ponta Negra','Tarumã (condomínios)'];
+$('bairro').innerHTML='<option value="">Escolha</option>'+BAIRROS.map(b=>`<option>${b}</option>`).join('')+'<option>Outro bairro</option>';
+$('bairro').addEventListener('change',()=>{$('bairro-msg').hidden=$('bairro').value!=='Outro bairro'});
+$('bairro-zap').href=zap('Olá! Moro num bairro que vocês ainda não atendem e quero entrar na lista de espera da Esteiras Manaus.');
+$('faq-bairros').textContent='Por enquanto atendemos: '+BAIRROS.join(', ')+'. Mora em outro bairro? Entre na lista de espera pelo WhatsApp que a gente avisa quando chegar aí.';
+$('espera').href=zap('Olá! Quero entrar na lista de espera da Esteiras Manaus / tirar uma dúvida.');
+$('cpf').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')});
+$('cep').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.replace(/(\d{5})(\d)/,'$1-$2')});
+document.querySelectorAll('.ph[data-full]').forEach(b=>b.addEventListener('click',()=>{const im=b.querySelector('img');$('lb-img').src=im.src;$('lb-img').alt=im.alt;$('lb').hidden=false;$('lb-x').focus()}));
+$('lb-x').addEventListener('click',()=>{$('lb').hidden=true});$('lb').addEventListener('click',e=>{if(e.target.id==='lb')$('lb').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
+show();
+}
+</script>
+</body>
+</html>
