@@ -564,7 +564,23 @@ const pick=(k,val)=>{ans[k]=val;const q=qs.find(x=>x.dataset.k===k);q.querySelec
 document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>pick('esteira',b.dataset.model.split(' ')[0])));
 document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>{ans.pacote=b.dataset.pack}));
 back.addEventListener('click',()=>{if(i>0){i--;show()}});
-next.addEventListener('click',()=>{const e=check(qs[i].dataset.k);if(e){err.textContent=e;return}i++;show()});
+// Capta: envia o lead ao sair de "Dados" e de novo ao assinar o contrato (o Capta junta pelo telefone)
+const CAPTA={url:'https://capta.riseagencia.com/api/capta-ingest',slug:'esteiras-manaus',token:'4a229ef1659766036e00faeaab9f443f99c3e7914d6304a8bfa08f66cae76ade'};
+let ORIGEM='site';try{const o=new URLSearchParams(location.search).get('o');if(o)ORIGEM=o.slice(0,40)}catch(e){}
+const PTS={esteira:{Essencial:10,Compacta:8,Plus:10},pacote:{'Só a esteira':6,'Esteira + Treinador':9,'Esteira + Cuidadora':9,'Completo':12},para:{'Sou gestante':8,'Sou mãe ou pai de criança pequena':8,'Outra pessoa da casa':5,'Eu, quero treinar em casa':6}};
+const ESTLBL={Essencial:'Essencial (410T) · 12x R$ 179',Compacta:'Compacta (210T) · 12x R$ 149 · pré-venda',Plus:'Plus (610T) · 12x R$ 249 · pré-venda'};
+const fone=x=>{let d=String(x).replace(/\D/g,'');if(d.length<=11)d='55'+d;return d};
+const enviarCapta=etapa=>{try{
+ const quando=etapa==='contrato'?['Agora, esta semana',20]:['Ainda este mês',12];
+ const p={slug:CAPTA.slug,token:CAPTA.token,nome:v('nome'),contato:fone(v('zap')),origem:ORIGEM,
+  respostas:[{texto:'Qual esteira você quer?',label:ESTLBL[ans.esteira]||'-',pontos:PTS.esteira[ans.esteira]||0},
+   {texto:'Qual plano?',label:ans.pacote||'-',pontos:PTS.pacote[ans.pacote]||0},
+   {texto:'Quem vai usar a esteira?',label:ans.para||'-',pontos:PTS.para[ans.para]||0},
+   {texto:'Quando quer começar?',label:quando[0],pontos:quando[1]}],
+  extra:{email:v('email'),bairro:$('bairro')?$('bairro').value:'',etapa:etapa==='contrato'?'Assinou o contrato':'Preencheu os dados',total:'12x '+brl(total())}};
+ fetch(CAPTA.url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).catch(()=>{});
+}catch(e){}};
+next.addEventListener('click',()=>{const k=qs[i].dataset.k;const e=check(k);if(e){err.textContent=e;return}if(k==='dados'||k==='contrato')enviarCapta(k);i++;show()});
 const BAIRROS=['Adrianópolis','Aleixo','Chapada','Dom Pedro','Flores','Nossa Senhora das Graças (Vieiralves)','Parque 10 de Novembro','Ponta Negra','Tarumã (condomínios)'];
 $('bairro').innerHTML='<option value="">Escolha</option>'+BAIRROS.map(b=>`<option>${b}</option>`).join('')+'<option>Outro bairro</option>';
 $('bairro').addEventListener('change',()=>{$('bairro-msg').hidden=$('bairro').value!=='Outro bairro'});
